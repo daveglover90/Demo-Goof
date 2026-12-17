@@ -5,7 +5,7 @@ One repo that lights up every Snyk module for the core platform cert. Every misc
 | Module | Where to look | What to show |
 |---|---|---|
 | Open Source (SCA) | `package.json` | adm-zip 0.4.7: Zip Slip, risk score, Reachable, smallest upgrade to fix |
-| Secrets | `config/settings.js`, `terraform/main.tf` | Hardcoded JWT secret, DB password, AWS example key |
+| Secrets | `.env`, `config/config.json`, `routes/webhook.js`, `scripts/upload.py`, `infra/docker-compose.yml`, `infra/keys/id_rsa` | AWS keys, DB URL, Stripe, JWT, GitHub PAT, Slack, SendGrid, GCP service account, Postgres/Redis passwords, SSH private key (all fake; carried over from secrets-test) |
 | Code (SAST) | `routes/index.js` | NoSQL injection in login (source to sink), plus the other goof findings |
 | IaC | `terraform/`, `cloudformation/`, `k8s/` | Public S3, SSH/RDP open to 0.0.0.0/0, unencrypted public RDS, `*:*` IAM, privileged pod |
 | Container | `Dockerfile` (node:18.13.0) | Base image upgrade table, distro severity, built-image scan |
