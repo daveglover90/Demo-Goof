@@ -1,0 +1,25 @@
+# DEMO ONLY - intentionally misconfigured for Snyk IaC findings.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goof
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: goof
+  template:
+    metadata:
+      labels:
+        app: goof
+    spec:
+      hostNetwork: true
+      containers:
+        - name: goof
+          image: goof:latest
+          ports:
+            - containerPort: 3001
+          securityContext:
+            privileged: true
+            runAsUser: 0
+            allowPrivilegeEscalation: true

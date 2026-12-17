@@ -1,0 +1,21 @@
+# DEMO ONLY - intentionally misconfigured for Snyk IaC findings.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Goof demo stack
+Resources:
+  GoofBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      AccessControl: PublicReadWrite
+  GoofQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: goof-queue
+  GoofSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Goof
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 3389
+          ToPort: 3389
+          CidrIp: 0.0.0.0/0
